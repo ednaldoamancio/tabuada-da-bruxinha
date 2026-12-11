@@ -268,9 +268,10 @@
         .num-key.enter { background: var(--skin-enter-bg); color: var(--skin-enter-text); }
 
         #witch { 
-            position: absolute; width: 36vh; bottom: 50%; left: 10%; 
+            position: absolute; width: 22vh; bottom: 50%; left: 0%; 
             transition: bottom 0.5s ease-out; z-index: 15; filter: drop-shadow(4px 4px 8px black);
             pointer-events: none;
+            transform-origin: center center;
         }
 
         /* Dobro do tamanho (100% maior) para o Duende no modo Natal */
@@ -497,7 +498,7 @@
     };
     
     let bgMusic, sfxWin, sfxLose, sfxCrash, correctSounds, errorSounds;
-    let witchY = 60, witchX = 10, witchDir = 1, physicsLoop = null;
+    let witchY = 60, witchX = 0, witchDir = 1, physicsLoop = null;
 
     // ==================== TROCA DE SKIN E ATIVOS ====================
     function getSkinConfig() {
@@ -727,10 +728,12 @@
         
         gameData.questions = rawQuestions;
         gameActive = true;
-        witchY = 60; witchX = 10; witchDir = 1;
+        witchY = 60; witchX = 0; witchDir = 1;
         
         setCharacterSprite(cfg.gifs.normal);
-        document.getElementById('witch').style.transform = "scaleX(1)";
+        const witchEl = document.getElementById('witch');
+        witchEl.style.left = "0%";
+        witchEl.style.transform = "scaleX(1)";
         document.getElementById('menu').style.display = 'none';
         document.getElementById('game-container').style.display = 'flex';
         document.getElementById('display-score').innerText = "0";
@@ -844,12 +847,28 @@
         if(physicsLoop) clearInterval(physicsLoop);
         physicsLoop = setInterval(() => {
             if(!gameActive) return;
+            const wrapper = document.getElementById('game-wrapper');
+            const witchEl = document.getElementById('witch');
+            const wrapperWidth = wrapper ? wrapper.clientWidth : window.innerWidth;
+            const spriteWidth = witchEl ? witchEl.offsetWidth : 0;
+
+            // Limites exatos das duas extremidades: 0% à esquerda até a borda direita real
+            const maxRightPercent = Math.max(0, ((wrapperWidth - spriteWidth) / wrapperWidth) * 100);
+
             witchX += (0.45 * witchDir);
-            if(witchX > 85) { witchDir = -1; document.getElementById('witch').style.transform = "scaleX(-1)"; }
-            else if (witchX < 5) { witchDir = 1; document.getElementById('witch').style.transform = "scaleX(1)"; }
+            if(witchX >= maxRightPercent) {
+                witchX = maxRightPercent;
+                witchDir = -1;
+                witchEl.style.transform = "scaleX(-1)";
+            } else if (witchX <= 0) {
+                witchX = 0;
+                witchDir = 1;
+                witchEl.style.transform = "scaleX(1)";
+            }
+
             witchY -= 0.09;
-            document.getElementById('witch').style.left = witchX + "%";
-            document.getElementById('witch').style.bottom = witchY + "%";
+            witchEl.style.left = witchX + "%";
+            witchEl.style.bottom = witchY + "%";
             if(witchY < 5 && gameActive) { gameActive = false; handleCrash(); }
         }, 30);
     }
