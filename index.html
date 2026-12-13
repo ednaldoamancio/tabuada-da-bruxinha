@@ -37,11 +37,11 @@
             --skin-border: #ff9900;
             --skin-menu-bg: rgba(46, 2, 73, 0.95);
             --skin-menu-glow: rgba(255, 153, 0, 0.5);
-            --skin-numpad-bg: rgba(46, 2, 73, 0.8);
-            --skin-key-bg: rgba(0, 0, 0, 0.8);
+            --skin-numpad-bg: rgba(46, 2, 73, 0.25);
+            --skin-key-bg: rgba(0, 0, 0, 0.25);
             --skin-key-text: #ffffff;
-            --skin-enter-bg: #39ff14;
-            --skin-enter-text: #000000;
+            --skin-enter-bg: rgba(57, 255, 20, 0.35);
+            --skin-enter-text: #ffffff;
             --skin-secondary-btn: #4b0082;
             --skin-secondary-border: transparent;
             --skin-stats-bg: rgba(0, 0, 0, 0.6);
@@ -59,10 +59,10 @@
             --skin-border: #ffd166;
             --skin-menu-bg: linear-gradient(145deg, rgba(14, 52, 34, 0.95), rgba(92, 16, 24, 0.93));
             --skin-menu-glow: rgba(214, 40, 40, 0.65);
-            --skin-numpad-bg: rgba(14, 52, 34, 0.86);
-            --skin-key-bg: rgba(138, 22, 32, 0.88);
+            --skin-numpad-bg: rgba(14, 52, 34, 0.25);
+            --skin-key-bg: rgba(138, 22, 32, 0.28);
             --skin-key-text: #fff8eb;
-            --skin-enter-bg: #2ec46b;
+            --skin-enter-bg: rgba(46, 196, 107, 0.38);
             --skin-enter-text: #ffffff;
             --skin-secondary-btn: #196f3d;
             --skin-secondary-border: #ffd166;
@@ -255,13 +255,17 @@
             position: absolute; bottom: 5%; right: 5%;
             display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
             background: var(--skin-numpad-bg); padding: 12px; border-radius: 15px;
-            border: 2px solid var(--skin-border); backdrop-filter: blur(10px); z-index: 30;
+            border: 2px solid var(--skin-border);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            z-index: 30;
         }
         .num-key {
             background: var(--skin-key-bg); color: var(--skin-key-text); border: 2px solid var(--skin-border);
             width: 7.5vh; height: 7.5vh; font-size: 3vh; border-radius: 10px; cursor: pointer;
             display: flex; justify-content: center; align-items: center;
             font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
             transition: transform 0.1s, background 0.2s;
         }
         .num-key:active { background: var(--skin-primary); color: black; transform: scale(0.9); }
