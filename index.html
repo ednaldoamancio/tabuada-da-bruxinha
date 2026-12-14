@@ -736,7 +736,9 @@
         
         setCharacterSprite(cfg.gifs.normal);
         const witchEl = document.getElementById('witch');
+        witchEl.style.transition = "bottom 0.5s ease-out";
         witchEl.style.left = "0%";
+        witchEl.style.bottom = "60%";
         witchEl.style.transform = "scaleX(1)";
         document.getElementById('menu').style.display = 'none';
         document.getElementById('game-container').style.display = 'flex';
@@ -882,9 +884,17 @@
         if(physicsLoop) clearInterval(physicsLoop);
         if(bgMusic) bgMusic.pause();
         if(audioEnabled) sfxCrash.play().catch(e=>{});
+
+        const witchEl = document.getElementById('witch');
         setCharacterSprite(cfg.gifs.falling);
+        if (witchEl) {
+            witchEl.style.transition = "bottom 1.1s ease-in";
+            witchEl.style.bottom = "0%";
+        }
+
         document.getElementById('feedback').innerHTML = cfg.crashMessage;
-        setTimeout(() => finish(false), 1500);
+        // Tempo estendido (3,5s) para visualizar toda a cena do personagem caindo na neve antes do ranking
+        setTimeout(() => finish(false), 3500);
     }
     
     function finish(success) {
