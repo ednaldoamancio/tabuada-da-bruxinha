@@ -987,7 +987,13 @@
         sfxWin = new Audio('vitoria.mp3');
         sfxLose = new Audio('derrota.mp3');
         sfxCrash = new Audio('crash.mp3');
-        correctSounds = ['beleza.mp3', 'muitobem.mp3', 'muitobom.mp3', 'sensacional.mp3', 'otimo.mp3'].map(s => new Audio(s));
+        correctSounds = [
+            'beleza.mp3', 'muitobem.mp3', 'muitobom.mp3', 'sensacional.mp3', 'otimo.mp3',
+            'brilhante.mp3', 'certo.mp3', 'continue.mp3', 'correto.mp3', 'e_isso.mp3',
+            'espetacular.mp3', 'esplendido.mp3', 'excelente.mp3', 'extraordinario.mp3',
+            'formidavel.mp3', 'genial.mp3', 'incrivel.mp3', 'magnifico.mp3',
+            'maravilhoso.mp3', 'parabens.mp3', 'surpreendente.mp3', 'voce_surpreende.mp3'
+        ].map(s => new Audio(s));
         errorSounds = ['quepena.mp3', 'naofoi.mp3', 'praticando.mp3', 'tente.mp3'].map(s => new Audio(s));
     }
     
@@ -1184,7 +1190,6 @@
         document.getElementById('game-container').style.display = 'flex';
         document.getElementById('display-score').innerText = "0";
 
-        // Calcula o início horizontal à direita da faixa lateral no modo aprendizagem
         const wrapper = document.getElementById('game-wrapper');
         const sidebar = document.getElementById('learning-sidebar');
         const wrapperWidth = wrapper ? wrapper.clientWidth : window.innerWidth;
