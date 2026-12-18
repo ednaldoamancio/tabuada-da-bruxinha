@@ -525,7 +525,7 @@
         .num-key.enter { background: var(--skin-enter-bg); color: var(--skin-enter-text); }
 
         #witch { 
-            position: absolute; width: 32vh; bottom: 50%; left: 0%; 
+            position: absolute; width: 22vh; bottom: 50%; left: 0%; 
             transition: bottom 0.5s ease-out; z-index: 15; filter: drop-shadow(4px 4px 8px black);
             pointer-events: none;
             transform-origin: center center;
@@ -533,7 +533,7 @@
 
         /* Dobro do tamanho para o Duende no modo Natal */
         body.skin-natal #witch {
-            width: 44vh;
+            width: 32vh;
         }
 
         .btn { 
@@ -775,12 +775,12 @@
                 falling: 'bruxinha-caindo.gif'
             },
             concreteThemes: [
-                { icon: '🎃', singular: 'abóbora', plural: 'abóboras', container: 'cesto', containers: 'cestos' },
-                { icon: '⭐', singular: 'estrela', plural: 'estrelas', container: 'céu', containers: 'céus' },
-                { icon: '🍎', singular: 'maçã', plural: 'maçãs', container: 'bandeja', containers: 'bandejas' },
-                { icon: '🧪', singular: 'poção', plural: 'poções', container: 'prateleira', containers: 'prateleiras' },
-                { icon: '🕯️', singular: 'vela', plural: 'velas', container: 'castiçal', containers: 'castiçais' },
-                { icon: '🍬', singular: 'bala', plural: 'balas', container: 'saquinho', containers: 'saquinhos' }
+                { icon: '🎃', singular: 'abóbora', plural: 'abóboras', quant: 'Quantas', container: 'cesto', containers: 'cestos' },
+                { icon: '⭐', singular: 'estrela', plural: 'estrelas', quant: 'Quantas', container: 'céu', containers: 'céus' },
+                { icon: '🍎', singular: 'maçã', plural: 'maçãs', quant: 'Quantas', container: 'bandeja', containers: 'bandejas' },
+                { icon: '🧪', singular: 'poção', plural: 'poções', quant: 'Quantas', container: 'prateleira', containers: 'prateleiras' },
+                { icon: '🕯️', singular: 'vela', plural: 'velas', quant: 'Quantas', container: 'castiçal', containers: 'castiçais' },
+                { icon: '🍬', singular: 'bala', plural: 'balas', quant: 'Quantas', container: 'saquinho', containers: 'saquinhos' }
             ]
         },
         natal: {
@@ -803,12 +803,12 @@
                 falling: 'duende-caindo.gif'
             },
             concreteThemes: [
-                { icon: '🎁', singular: 'presente', plural: 'presentes', container: 'trenó', containers: 'trenós' },
-                { icon: '🎄', singular: 'pinheirinho', plural: 'pinheirinhos', container: 'jardim', containers: 'jardins' },
-                { icon: '🔔', singular: 'sino', plural: 'sinos', container: 'guirlanda', containers: 'guirlandas' },
-                { icon: '🍪', singular: 'biscoito', plural: 'biscoitos', container: 'prato', containers: 'pratos' },
-                { icon: '⭐', singular: 'estrela', plural: 'estrelas', container: 'céu', containers: 'céus' },
-                { icon: '🔴', singular: 'bola de Natal', plural: 'bolas de Natal', container: 'árvore', containers: 'árvores' }
+                { icon: '🎁', singular: 'presente', plural: 'presentes', quant: 'Quantos', container: 'trenó', containers: 'trenós' },
+                { icon: '🎄', singular: 'pinheirinho', plural: 'pinheirinhos', quant: 'Quantos', container: 'jardim', containers: 'jardins' },
+                { icon: '🔔', singular: 'sino', plural: 'sinos', quant: 'Quantos', container: 'guirlanda', containers: 'guirlandas' },
+                { icon: '🍪', singular: 'biscoito', plural: 'biscoitos', quant: 'Quantos', container: 'prato', containers: 'pratos' },
+                { icon: '⭐', singular: 'estrela', plural: 'estrelas', quant: 'Quantas', container: 'céu', containers: 'céus' },
+                { icon: '🔴', singular: 'bola de Natal', plural: 'bolas de Natal', quant: 'Quantas', container: 'árvore', containers: 'árvores' }
             ]
         }
     };
@@ -1063,6 +1063,7 @@
 
         const grupos = n1;
         const itensPorGrupo = n2;
+        const perguntaFinal = `${theme.quant} ${theme.plural}`;
 
         // Caso 0 x N: nenhum grupo existente
         if (grupos === 0) {
@@ -1072,7 +1073,7 @@
             boardEl.appendChild(zeroBox);
 
             const nomeItem = itensPorGrupo === 1 ? theme.singular : theme.plural;
-            speakGuidance(`Observe: zero ${theme.containers} com ${itensPorGrupo} ${nomeItem}. Quantos existem ao todo?`);
+            speakGuidance(`Observe: zero ${theme.containers} com ${itensPorGrupo} ${nomeItem}. ${perguntaFinal} existem ao todo?`);
             return;
         }
 
@@ -1080,9 +1081,9 @@
         const nomeItem = itensPorGrupo === 1 ? theme.singular : theme.plural;
 
         if (itensPorGrupo === 0) {
-            speakGuidance(`Observe na lateral esquerda: temos ${grupos} ${nomeContainer}, todos vazios, com zero ${theme.plural}. Quantos há ao todo?`);
+            speakGuidance(`Observe na lateral esquerda: temos ${grupos} ${nomeContainer}, todos vazios, com zero ${theme.plural}. ${perguntaFinal} há ao todo?`);
         } else {
-            speakGuidance(`Conte na lateral esquerda: temos ${grupos} ${nomeContainer}, com ${itensPorGrupo} ${nomeItem} em cada ${theme.container}. Quantos há ao todo?`);
+            speakGuidance(`Conte na lateral esquerda: temos ${grupos} ${nomeContainer}, com ${itensPorGrupo} ${nomeItem} em cada ${theme.container}. ${perguntaFinal} há ao todo?`);
         }
 
         for (let g = 1; g <= grupos; g++) {
