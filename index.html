@@ -525,7 +525,7 @@
         .num-key.enter { background: var(--skin-enter-bg); color: var(--skin-enter-text); }
 
         #witch { 
-            position: absolute; width: 22vh; bottom: 50%; left: 0%; 
+            position: absolute; width: 34vh; bottom: 50%; left: 0%; 
             transition: bottom 0.5s ease-out; z-index: 15; filter: drop-shadow(4px 4px 8px black);
             pointer-events: none;
             transform-origin: center center;
@@ -533,7 +533,7 @@
 
         /* Dobro do tamanho para o Duende no modo Natal */
         body.skin-natal #witch {
-            width: 32vh;
+            width: 46vh;
         }
 
         .btn { 
@@ -775,12 +775,12 @@
                 falling: 'bruxinha-caindo.gif'
             },
             concreteThemes: [
-                { icon: '🎃', singular: 'abóbora', plural: 'abóboras', quant: 'Quantas', container: 'cesto', containers: 'cestos' },
-                { icon: '⭐', singular: 'estrela', plural: 'estrelas', quant: 'Quantas', container: 'céu', containers: 'céus' },
-                { icon: '🍎', singular: 'maçã', plural: 'maçãs', quant: 'Quantas', container: 'bandeja', containers: 'bandejas' },
-                { icon: '🧪', singular: 'poção', plural: 'poções', quant: 'Quantas', container: 'prateleira', containers: 'prateleiras' },
-                { icon: '🕯️', singular: 'vela', plural: 'velas', quant: 'Quantas', container: 'castiçal', containers: 'castiçais' },
-                { icon: '🍬', singular: 'bala', plural: 'balas', quant: 'Quantas', container: 'saquinho', containers: 'saquinhos' }
+                { icon: '🎃', singular: 'abóbora', plural: 'abóboras', quant: 'Quantas', itemGender: 'f', container: 'cesto', containers: 'cestos', containerGender: 'm' },
+                { icon: '⭐', singular: 'estrela', plural: 'estrelas', quant: 'Quantas', itemGender: 'f', container: 'céu', containers: 'céus', containerGender: 'm' },
+                { icon: '🍎', singular: 'maçã', plural: 'maçãs', quant: 'Quantas', itemGender: 'f', container: 'bandeja', containers: 'bandejas', containerGender: 'f' },
+                { icon: '🧪', singular: 'poção', plural: 'poções', quant: 'Quantas', itemGender: 'f', container: 'prateleira', containers: 'prateleiras', containerGender: 'f' },
+                { icon: '🕯️', singular: 'vela', plural: 'velas', quant: 'Quantas', itemGender: 'f', container: 'castiçal', containers: 'castiçais', containerGender: 'm' },
+                { icon: '🍬', singular: 'bala', plural: 'balas', quant: 'Quantas', itemGender: 'f', container: 'saquinho', containers: 'saquinhos', containerGender: 'm' }
             ]
         },
         natal: {
@@ -803,12 +803,12 @@
                 falling: 'duende-caindo.gif'
             },
             concreteThemes: [
-                { icon: '🎁', singular: 'presente', plural: 'presentes', quant: 'Quantos', container: 'trenó', containers: 'trenós' },
-                { icon: '🎄', singular: 'pinheirinho', plural: 'pinheirinhos', quant: 'Quantos', container: 'jardim', containers: 'jardins' },
-                { icon: '🔔', singular: 'sino', plural: 'sinos', quant: 'Quantos', container: 'guirlanda', containers: 'guirlandas' },
-                { icon: '🍪', singular: 'biscoito', plural: 'biscoitos', quant: 'Quantos', container: 'prato', containers: 'pratos' },
-                { icon: '⭐', singular: 'estrela', plural: 'estrelas', quant: 'Quantas', container: 'céu', containers: 'céus' },
-                { icon: '🔴', singular: 'bola de Natal', plural: 'bolas de Natal', quant: 'Quantas', container: 'árvore', containers: 'árvores' }
+                { icon: '🎁', singular: 'presente', plural: 'presentes', quant: 'Quantos', itemGender: 'm', container: 'trenó', containers: 'trenós', containerGender: 'm' },
+                { icon: '🎄', singular: 'pinheirinho', plural: 'pinheirinhos', quant: 'Quantos', itemGender: 'm', container: 'jardim', containers: 'jardins', containerGender: 'm' },
+                { icon: '🔔', singular: 'sino', plural: 'sinos', quant: 'Quantos', itemGender: 'm', container: 'guirlanda', containers: 'guirlandas', containerGender: 'f' },
+                { icon: '🍪', singular: 'biscoito', plural: 'biscoitos', quant: 'Quantos', itemGender: 'm', container: 'prato', containers: 'pratos', containerGender: 'm' },
+                { icon: '⭐', singular: 'estrela', plural: 'estrelas', quant: 'Quantas', itemGender: 'f', container: 'céu', containers: 'céus', containerGender: 'm' },
+                { icon: '🔴', singular: 'bola de Natal', plural: 'bolas de Natal', quant: 'Quantas', itemGender: 'f', container: 'árvore', containers: 'árvores', containerGender: 'f' }
             ]
         }
     };
@@ -839,6 +839,13 @@
     
     let bgMusic, sfxWin, sfxLose, sfxCrash, correctSounds, errorSounds;
     let witchY = 60, witchX = 0, witchDir = 1, physicsLoop = null;
+
+    // ==================== CONCORDÂNCIA DE GÊNERO PARA VOZ ====================
+    function formatNumberByGender(n, gender) {
+        if (n === 1) return gender === 'f' ? 'uma' : 'um';
+        if (n === 2) return gender === 'f' ? 'duas' : 'dois';
+        return String(n);
+    }
 
     // ==================== SÍNTESE DE VOZ (ORIENTAÇÕES FALADAS) ====================
     function speakGuidance(text) {
@@ -1064,6 +1071,10 @@
         const grupos = n1;
         const itensPorGrupo = n2;
         const perguntaFinal = `${theme.quant} ${theme.plural}`;
+        const gruposTexto = formatNumberByGender(grupos, theme.containerGender);
+        const itensTexto = formatNumberByGender(itensPorGrupo, theme.itemGender);
+        const nomeContainer = grupos === 1 ? theme.container : theme.containers;
+        const nomeItem = itensPorGrupo === 1 ? theme.singular : theme.plural;
 
         // Caso 0 x N: nenhum grupo existente
         if (grupos === 0) {
@@ -1072,18 +1083,17 @@
             zeroBox.innerHTML = `${theme.icon}<br>Nenhum grupo<br>= <strong>0</strong>`;
             boardEl.appendChild(zeroBox);
 
-            const nomeItem = itensPorGrupo === 1 ? theme.singular : theme.plural;
-            speakGuidance(`Observe: zero ${theme.containers} com ${itensPorGrupo} ${nomeItem}. ${perguntaFinal} existem ao todo?`);
+            speakGuidance(`Observe: zero ${theme.containers} com ${itensTexto} ${nomeItem}. ${perguntaFinal} existem ao todo?`);
             return;
         }
 
-        const nomeContainer = grupos === 1 ? theme.container : theme.containers;
-        const nomeItem = itensPorGrupo === 1 ? theme.singular : theme.plural;
-
         if (itensPorGrupo === 0) {
-            speakGuidance(`Observe na lateral esquerda: temos ${grupos} ${nomeContainer}, todos vazios, com zero ${theme.plural}. ${perguntaFinal} há ao todo?`);
+            const estadoVazio = grupos === 1
+                ? (theme.containerGender === 'f' ? 'toda vazia' : 'todo vazio')
+                : (theme.containerGender === 'f' ? 'todas vazias' : 'todos vazios');
+            speakGuidance(`Observe na lateral esquerda: temos ${gruposTexto} ${nomeContainer}, ${estadoVazio}, com zero ${theme.plural}. ${perguntaFinal} há ao todo?`);
         } else {
-            speakGuidance(`Conte na lateral esquerda: temos ${grupos} ${nomeContainer}, com ${itensPorGrupo} ${nomeItem} em cada ${theme.container}. ${perguntaFinal} há ao todo?`);
+            speakGuidance(`Conte na lateral esquerda: temos ${gruposTexto} ${nomeContainer}, com ${itensTexto} ${nomeItem} em cada ${theme.container}. ${perguntaFinal} há ao todo?`);
         }
 
         for (let g = 1; g <= grupos; g++) {
