@@ -443,6 +443,18 @@
             text-overflow: ellipsis;
         }
 
+        /* Rótulo limpo para campos vazios na multiplicação por zero (ex: 3 x 0) */
+        .empty-group-label {
+            font-size: 1.35vh;
+            color: rgba(255, 255, 255, 0.72);
+            border: 1px dashed rgba(255, 255, 255, 0.35);
+            border-radius: 8px;
+            padding: 5px 0;
+            width: 100%;
+            text-align: center;
+            letter-spacing: 0.4px;
+        }
+
         /* Grade rígida para impedir qualquer interpolação ou sobreposição entre ícones */
         .group-items {
             display: grid;
@@ -1052,22 +1064,26 @@
         const grupos = n1;
         const itensPorGrupo = n2;
 
-        if (grupos === 0 || itensPorGrupo === 0) {
+        // Caso 0 x N: nenhum grupo existente
+        if (grupos === 0) {
             const zeroBox = document.createElement('div');
             zeroBox.className = 'zero-concept';
             zeroBox.innerHTML = `${theme.icon}<br>Nenhum grupo<br>= <strong>0</strong>`;
             boardEl.appendChild(zeroBox);
 
-            const nomeContainer = grupos === 1 ? theme.container : theme.containers;
             const nomeItem = itensPorGrupo === 1 ? theme.singular : theme.plural;
-            speakGuidance(`Observe: ${grupos} ${nomeContainer} com ${itensPorGrupo} ${nomeItem}. Quantos existem ao todo?`);
+            speakGuidance(`Observe: zero ${theme.containers} com ${itensPorGrupo} ${nomeItem}. Quantos existem ao todo?`);
             return;
         }
 
         const nomeContainer = grupos === 1 ? theme.container : theme.containers;
         const nomeItem = itensPorGrupo === 1 ? theme.singular : theme.plural;
 
-        speakGuidance(`Conte na lateral esquerda: temos ${grupos} ${nomeContainer}, com ${itensPorGrupo} ${nomeItem} em cada ${theme.container}. Quantos há ao todo?`);
+        if (itensPorGrupo === 0) {
+            speakGuidance(`Observe na lateral esquerda: temos ${grupos} ${nomeContainer}, todos vazios, com zero ${theme.plural}. Quantos há ao todo?`);
+        } else {
+            speakGuidance(`Conte na lateral esquerda: temos ${grupos} ${nomeContainer}, com ${itensPorGrupo} ${nomeItem} em cada ${theme.container}. Quantos há ao todo?`);
+        }
 
         for (let g = 1; g <= grupos; g++) {
             const card = document.createElement('div');
@@ -1079,27 +1095,35 @@
             title.textContent = `${g}º ${theme.container} (${itensPorGrupo})`;
             card.appendChild(title);
 
-            const itemsWrap = document.createElement('div');
-            itemsWrap.className = 'group-items';
+            if (itensPorGrupo === 0) {
+                const emptyLabel = document.createElement('div');
+                emptyLabel.className = 'empty-group-label';
+                emptyLabel.textContent = 'vazio (0)';
+                card.appendChild(emptyLabel);
+            } else {
+                const itemsWrap = document.createElement('div');
+                itemsWrap.className = 'group-items';
 
-            for (let i = 1; i <= itensPorGrupo; i++) {
-                const span = document.createElement('span');
-                span.className = 'count-item';
-                span.textContent = theme.icon;
-                span.title = 'Toque para marcar na contagem';
-                span.onclick = () => {
-                    span.classList.toggle('counted');
-                };
-                itemsWrap.appendChild(span);
+                for (let i = 1; i <= itensPorGrupo; i++) {
+                    const span = document.createElement('span');
+                    span.className = 'count-item';
+                    span.textContent = theme.icon;
+                    span.title = 'Toque para marcar na contagem';
+                    span.onclick = () => {
+                        span.classList.toggle('counted');
+                    };
+                    itemsWrap.appendChild(span);
+                }
+
+                card.appendChild(itemsWrap);
             }
 
-            card.appendChild(itemsWrap);
             boardEl.appendChild(card);
         }
     }
 
     function buildAdditionExplanation(n1, n2) {
-        if (n1 === 0 || n2 === 0) return `0 grupos = 0`;
+        if (n1 === 0) return `0 grupos = 0`;
         if (n1 === 1) return `1 grupo de ${n2} = ${n2}`;
         const parts = Array(n1).fill(n2).join(' + ');
         return `${n1} grupos de ${n2} → ${parts} = ${n1 * n2}`;
