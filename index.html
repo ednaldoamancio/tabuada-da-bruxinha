@@ -640,8 +640,18 @@
             }
             .num-key { width: 5.8vh; height: 5.8vh; font-size: 2.3vh; }
             #numpad { right: 2%; bottom: 2%; padding: 6px; gap: 4px; }
-            body.skin-natal #witch { width: 24vh; }
-            #witch { width: 17vh; }
+            body.skin-natal #witch { width: 30vh; }
+            #witch { width: 22vh; }
+        }
+
+        /* Ajustes específicos para celular em modo paisagem (altura reduzida) */
+        @media (orientation: landscape) and (max-height: 550px) {
+            #witch {
+                width: clamp(110px, 38vh, 210px);
+            }
+            body.skin-natal #witch {
+                width: clamp(140px, 48vh, 260px);
+            }
         }
     </style>
 </head>
@@ -1215,7 +1225,11 @@
         
         gameData.questions = rawQuestions;
         gameActive = true;
-        witchY = gameMode === 'learning' ? 42 : 60;
+
+        const isMobile = window.matchMedia('(max-width: 950px), (orientation: landscape) and (max-height: 550px)').matches;
+        witchY = gameMode === 'learning'
+            ? (isMobile ? 54 : 42)
+            : (isMobile ? 68 : 60);
         witchDir = 1;
 
         document.body.classList.add('in-game');
