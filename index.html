@@ -640,8 +640,9 @@
             }
             .num-key { width: 7.4vh; height: 7.4vh; font-size: 2.9vh; }
             #numpad { right: 2%; bottom: 2%; padding: 8px; gap: 6px; }
-            body.skin-natal #witch { width: 30vh; }
-            #witch { width: 22vh; }
+            /* Tamanho proporcional à largura da tela no retrato para evitar o bug de travar na barra lateral */
+            #witch { width: clamp(90px, 28vw, 150px); }
+            body.skin-natal #witch { width: clamp(110px, 34vw, 180px); }
         }
 
         /* Ajustes específicos para celular em modo paisagem (altura reduzida) */
@@ -1238,10 +1239,11 @@
         gameData.questions = rawQuestions;
         gameActive = true;
 
+        const isPortrait = window.matchMedia('(orientation: portrait)').matches;
         const isMobile = window.matchMedia('(max-width: 950px), (orientation: landscape) and (max-height: 550px)').matches;
         witchY = gameMode === 'learning'
-            ? (isMobile ? 54 : 42)
-            : (isMobile ? 68 : 60);
+            ? (isPortrait ? 60 : (isMobile ? 54 : 42))
+            : (isPortrait ? 70 : (isMobile ? 68 : 60));
         witchDir = 1;
 
         document.body.classList.add('in-game');
@@ -1422,14 +1424,19 @@
             const minLeftPercent = Math.min(75, (sidebarOffset / wrapperWidth) * 100);
             const maxRightPercent = Math.max(minLeftPercent, ((wrapperWidth - spriteWidth) / wrapperWidth) * 100);
 
-            witchX += (0.45 * witchDir);
-            if(witchX >= maxRightPercent) {
-                witchX = maxRightPercent;
-                witchDir = -1;
-                witchEl.style.transform = "scaleX(-1)";
-            } else if (witchX <= minLeftPercent) {
+            if (maxRightPercent - minLeftPercent > 1) {
+                witchX += (0.45 * witchDir);
+                if (witchX >= maxRightPercent) {
+                    witchX = maxRightPercent;
+                    witchDir = -1;
+                    witchEl.style.transform = "scaleX(-1)";
+                } else if (witchX <= minLeftPercent) {
+                    witchX = minLeftPercent;
+                    witchDir = 1;
+                    witchEl.style.transform = "scaleX(1)";
+                }
+            } else {
                 witchX = minLeftPercent;
-                witchDir = 1;
                 witchEl.style.transform = "scaleX(1)";
             }
 
